@@ -8,6 +8,7 @@ All notable changes of this project. Generated from the commits with git-cliff.
 
 - **checks**: Add checks for stable ids and tasks rules
 - **base**: Add preset with the organization principles
+- **controls**: Add preset with agile tasks and command rules
 
 ### Build and dependencies
 

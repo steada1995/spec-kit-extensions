@@ -1,0 +1,64 @@
+schema_version: "1.0"
+
+preset:
+  id: "controls"
+  name: "Controls & Levels"
+  version: "0.15.0"
+  description: "Agile tasks.md (enablers, stories, acceptance criteria, tasks, steps), Verification section, Constitution Check per principle, reference boilerplate patterns in the plan, implementation rules"
+  license: "MIT"
+
+requires:
+  speckit_version: ">=1.4.0,<1.5.0"
+  extensions:
+    - id: "checks"
+      version: ">=0.6.0,<0.7.0"
+
+provides:
+  templates:
+    - type: "template"
+      name: "plan-template"
+      file: "templates/plan-verification.md"
+      description: "Appends a Verification section to the plan"
+      strategy: "append"
+
+    - type: "template"
+      name: "tasks-template"
+      file: "templates/tasks-template.md"
+      description: "Replaces the tasks template: Definition of Done, Epic and platform epics, enablers, stories, tasks, steps, coverage"
+      strategy: "replace"
+
+    - type: "command"
+      name: "speckit.tasks"
+      file: "commands/tasks.md"
+      description: "Replaces the core tasks command: stories with acceptance criteria, enablers, tasks with fixed fields"
+      strategy: "replace"
+
+    - type: "command"
+      name: "speckit.constitution"
+      file: "commands/constitution-wrapper.md"
+      description: "Wraps the core constitution command: the AI agent's instruction file as context, one line per principle"
+      strategy: "wrap"
+
+    - type: "command"
+      name: "speckit.plan"
+      file: "commands/plan-wrapper.md"
+      description: "Wraps the core plan command: Constitution Check per principle, Verification filled, technical context read, reference boilerplate patterns per stack, input, output and error schemas in their own files"
+      strategy: "wrap"
+
+    - type: "command"
+      name: "speckit.implement"
+      file: "commands/implement-wrapper.md"
+      description: "Wraps the core implement command: task by task through its steps, stop per story or enabler, no silent doc changes"
+      strategy: "wrap"
+
+    - type: "command"
+      name: "speckit.converge"
+      file: "commands/converge-wrapper.md"
+      description: "Wraps the core converge command: remaining work added as tasks of the right story or enabler"
+      strategy: "wrap"
+
+tags:
+  - "verification"
+  - "governance"
+  - "traceability"
+  - "agile"
