@@ -10,6 +10,10 @@ All notable changes of this project. Generated from the commits with git-cliff.
 - **base**: Add preset with the organization principles
 - **controls**: Add preset with agile tasks and command rules
 
+### Documentation
+
+- **repo**: Add readme with install, tests and commit rules
+
 ### Build and dependencies
 
 - **repo**: Add commit hooks, commitlint and changelog
