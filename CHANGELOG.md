@@ -13,6 +13,7 @@ All notable changes of this project. Generated from the commits with git-cliff.
 ### Documentation
 
 - **repo**: Add readme with install, tests and commit rules
+- **repo**: Updated root readme
 
 ### Build and dependencies
 

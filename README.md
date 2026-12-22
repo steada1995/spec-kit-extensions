@@ -13,7 +13,22 @@ of `append`/`wrap` templates.
 
 ## Install
 
-From the project root, in this order (`controls` requires `checks`); `<path>` is where this
+First install the Spec Kit CLI (`specify`), in a version from 1.4.0 up to, but not including, 1.5.0.
+It needs [uv](https://docs.astral.sh/uv/) and Python 3.11+:
+
+```bash
+uv tool install specify-cli --from git+https://github.com/github/spec-kit.git@v1.4.0
+specify version
+```
+
+If the project does not use Spec Kit yet, initialize it from its root (example for Claude; `--force`
+merges into a non-empty folder without asking):
+
+```bash
+specify init --here --force --integration claude --script sh
+```
+
+Then, from the project root, in this order (`controls` requires `checks`); `<path>` is where this
 repository is cloned:
 
 ```bash
