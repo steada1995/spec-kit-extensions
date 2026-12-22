@@ -1,0 +1,22 @@
+schema_version: "1.0"
+
+preset:
+  id: "base"
+  name: "Base Principles"
+  version: "0.8.0"
+  description: "Organization principles (testing, code, data, APIs, security, proposals), one line each, appended to the constitution"
+  license: "MIT"
+
+requires:
+  speckit_version: ">=1.4.0,<1.5.0"
+
+provides:
+  templates:
+    - type: "template"
+      name: "constitution-template"
+      file: "templates/constitution-base.md"
+      description: "Appends the organization's base principles to the constitution"
+      strategy: "append"
+
+tags:
+  - "governance"
