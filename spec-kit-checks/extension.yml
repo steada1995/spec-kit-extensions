@@ -1,0 +1,53 @@
+schema_version: "1.0"
+
+extension:
+  id: "checks"
+  name: "Spec Kit Checks"
+  version: "0.6.0"
+  description: "Code checks after specify, clarify, tasks, implement and converge: stable IDs and the story/enabler structure of tasks.md"
+  license: "MIT"
+
+requires:
+  speckit_version: ">=1.4.0,<1.5.0"
+  tools:
+    - name: "python3"
+      version: ">=3.9"
+      required: true
+
+provides:
+  commands:
+    - name: "speckit.checks.run"
+      file: "commands/run.md"
+      description: "Check ID stability and the structure of tasks.md, then update the ID registry"
+  config:
+    - name: "checks-config.yml"
+      template: "config-template.yml"
+      description: "Where the ID registry is stored"
+      required: false
+
+hooks:
+  after_specify:
+    command: "speckit.checks.run"
+    optional: false
+    description: "Register the story, requirement and criterion IDs of the new spec"
+  after_clarify:
+    command: "speckit.checks.run"
+    optional: false
+    description: "Verify that clarifications did not renumber, reuse or delete spec IDs"
+  after_tasks:
+    command: "speckit.checks.run"
+    optional: false
+    description: "Verify task IDs and the story/enabler structure of tasks.md"
+  after_implement:
+    command: "speckit.checks.run"
+    optional: false
+    description: "Verify that tasks added during implementation got new IDs and follow the structure"
+  after_converge:
+    command: "speckit.checks.run"
+    optional: false
+    description: "Verify that tasks added by converge got new IDs and follow the structure"
+
+tags:
+  - "traceability"
+  - "governance"
+  - "verification"

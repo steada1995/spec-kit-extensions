@@ -1,0 +1,4 @@
+# Spec Kit Checks configuration.
+# The registry of every ID ever assigned is stored in
+# <docs_dir>/plans/<feature-directory-name>/ids.json
+docs_dir: "project-docs"
