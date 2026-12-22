@@ -1,0 +1,16 @@
+#!/bin/sh
+# Git pre-commit hook, read from .githooks/ (core.hooksPath, set by "prepare" in package.json):
+# tests of spec-kit-checks, a failing test stops the commit. SKIP_GIT_HOOKS=1 skips it for one command.
+[ "$SKIP_GIT_HOOKS" = "1" ] && exit 0
+# The amend of post-commit only adds CHANGELOG.md: the tests have just run.
+[ -n "$CHANGELOG_AMEND" ] && exit 0
+
+root=$(git rev-parse --show-toplevel) || exit 1
+# Git exports GIT_DIR and GIT_INDEX_FILE to hooks: the tests must not see them.
+unset $(git rev-parse --local-env-vars)
+cd "$root/spec-kit-checks" || exit 1
+
+if ! output=$(PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests 2>&1); then
+  printf '%s\n\npre-commit: the tests of spec-kit-checks fail, commit stopped.\n' "$output" >&2
+  exit 1
+fi

@@ -1,0 +1,17 @@
+# AI agent local folders (e.g. Claude Code's .claude/.cc-writes): this repo ships no agent config
+.claude/*.cc-writes/
+
+# Python (spec-kit-checks scripts and tests)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Node.js (commitlint and git-cliff)
+node_modules/
+
+# Editors and OS
+.vscode/
+.idea/
+*.swp
+.DS_Store

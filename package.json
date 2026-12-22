@@ -1,0 +1,21 @@
+{
+  "name": "spec-kit-extensions",
+  "version": "0.0.0",
+  "description": "Tooling of the repository only: commit checks and changelog. The presets and the extension do not need Node.js.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "cd spec-kit-checks && python3 -m unittest discover -s tests",
+    "changelog": "git-cliff --output CHANGELOG.md",
+    "prepare": "git config core.hooksPath .githooks || true"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "21.2.4",
+    "@commitlint/config-conventional": "21.2.4",
+    "git-cliff": "2.14.2"
+  },
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "packageManager": "pnpm@11.28.7"
+}

@@ -1,0 +1,5 @@
+#!/bin/sh
+# Git commit-msg hook, read from .githooks/ (core.hooksPath, set by "prepare" in package.json):
+# commit message format and scopes (commitlint.config.mjs). SKIP_GIT_HOOKS=1 skips it for one command.
+[ "$SKIP_GIT_HOOKS" = "1" ] && exit 0
+pnpm exec commitlint --edit "$1"
